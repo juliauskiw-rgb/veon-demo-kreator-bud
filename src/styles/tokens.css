@@ -1,0 +1,52 @@
+/* Hallmark · shape: stepped facade picker, then ledger blocks · genre: modern-minimal · theme: custom · job: buy · idea: "Логотип компанії — будинок із червоних поверхів; головна і є цим будинком" · vibe: "clear sky, solid red floors, open prices"
+ * paper: #CFE1EB · accent: #E20413 · display: Geologica · body: Golos Text · hero: facade of floors, each floor a complex with its price, one floor open · nav: single row, six anchors and a phone · footer: red plinth with offices by city · imagery: client photos · signature: a floor slides open to show price, state and phone
+ * axes: light-sky/geometric-sans/red · surface: absolute · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P5 H4 E4 S5 R4 V4 · weakest: imagery, client renders are 640 px wide, so they are never shown larger and address plates replace missing ones */
+/* Hallmark · waive 7b · concept.md veon-concept colors list #FFFFFF · approved palette: an open floor must read as a lit white storey between red ones */
+/* Hallmark · waive 23 · concept.md §5 "Червоним є сам будинок" · declared posture: committed, the red facade is the subject and the logo form */
+/* Hallmark · waive 39b · concept.md §5 closed floor 64px · a floor is a storey of the building, not a button in a row */
+/* Hallmark · waive 44c · concept.md §5 facade stands on the bottom edge of the screen · the building needs ground under it */
+:root {
+  --color-bg: #CFE1EB;
+  --color-surface: #FFFFFF;
+  --color-text: #0F1E26;
+  --color-muted: #3F5561;
+  --color-accent: #E20413;
+  --color-accent-ink: #FFFFFF;
+  --color-accent-deep: #A8000F;
+  --font-display: "Geologica", "Geologica Fallback", system-ui, sans-serif;
+  --font-body: "Golos Text", "Golos Fallback", system-ui, sans-serif;
+  --text-s: 0.875rem;
+  --text-m: 1rem;
+  --text-l: 1.25rem;
+  --text-xl: 1.625rem;
+  --text-2xl: 1.875rem;
+  --text-3xl: 1.875rem;
+  --radius: 0;
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --press: 120ms;
+  --t-open: 240ms;
+  --t-build: 280ms;
+  --t-build-step: 0ms;
+  --t-first: 300ms;
+  --t-settle: 300ms;
+  --header-h: 60px;
+  --gutter: 1rem;
+  --edge: max(var(--gutter), calc((100vw - 90rem) / 2 + var(--gutter)));
+  --gap: 1.5rem;
+  --block: 4.5rem;
+  --step: 8px;
+  --floor-h: 52px;
+  --seam: 4px;
+}
+@media (min-width: 768px) {
+  :root { --gutter: 2rem; --text-3xl: 2.5rem; --text-2xl: 2.25rem; --step: 16px; --block: 6rem; }
+}
+@media (min-width: 1024px) {
+  :root {
+    --text-m: 1.0625rem; --text-l: 1.375rem; --text-xl: 2rem; --text-2xl: 2.5rem; --text-3xl: clamp(2.375rem, 3.9vw, 3.5rem);
+    --gutter: 3rem; --block: 7.5rem; --step: 32px; --floor-h: 64px; --header-h: 72px;
+    --t-open: 360ms; --t-build-step: 40ms; --t-first: 600ms; --t-settle: 500ms;
+  }
+}
+@media (min-width: 1024px) and (max-height: 799px) { :root { --floor-h: 52px; } }

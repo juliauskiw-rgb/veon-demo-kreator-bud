@@ -1,0 +1,180 @@
+---
+import { Picture } from "astro:assets";
+import Base from "../layouts/Base.astro";
+import Section from "../components/Section.astro";
+import FutureLink from "../components/FutureLink.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import Floor from "../components/Floor.astro";
+import { CHECKED, cities, completed, offices, phones, socials, states, nb } from "../data/objects";
+import plan from "../assets/client/plan-1k5.jpg";
+import yard from "../assets/client/25616_DSC_8926.jpg";
+import edem from "../assets/client/23598_2026-02-25-12.17.56.jpg";
+import omriyane from "../assets/client/25683_KB_main_preview.jpg";
+
+const title = "Квартири й будинки від забудовника Креатор-Буд — Київ, Львів, Тернопіль";
+const description = "Житлові комплекси Креатор-Буд у Києві, Львові й Тернополі: ціни за м², стан будівництва та телефони відділів продажу кожного ЖК";
+const soon = "Розділ у розробці";
+
+const org = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "Креатор-Буд",
+  legalName: "ТОВ «Креатор-Буд»",
+  foundingDate: "2006",
+  telephone: phones.central.tel,
+  email: "office_kyiv@kreator-bud.com",
+  address: offices.flatMap((o) => o.addresses.map((a) => ({ "@type": "PostalAddress", addressCountry: o.city === "Катовиці" ? "PL" : "UA", addressLocality: o.city, streetAddress: a.text }))),
+  contactPoint: offices.flatMap((o) => o.phones.map((p) => ({ "@type": "ContactPoint", contactType: "sales", name: p.dept, telephone: p.tel }))).filter((c) => !c.name.startsWith("Приймальня")),
+  sameAs: socials.map((s) => s.url),
+};
+---
+<Base lang="uk" title={title} description={description}>
+  <script slot="head" type="application/ld+json" is:inline set:html={JSON.stringify(org)} />
+  <Header slot="header" />
+
+  <Section id="vybir" class="pick" rec="R-001">
+    <div class="pick__intro">
+      <h1 data-rec="R-210">Квартири й будинки від забудовника у Києві, Львові й Тернополі</h1>
+      <div class="cities" role="group" aria-label="Місто">
+        {cities.map((c, i) => <button type="button" data-city={c.id} aria-pressed={i === 0 ? "true" : "false"}>{c.label}</button>)}
+      </div>
+      <p class="checked" data-rec="R-003">Ціни з kreator-bud.com, перевірено {CHECKED}</p>
+    </div>
+    <div class="pick__facades">
+      {cities.map((c, i) => (
+        <div class:list={["facade", { "is-active is-first": i === 0 }]} data-facade={c.id}>
+          <h2 class="facade__title">{c.heading}</h2>
+          <ul class="facade__floors">
+            {c.estates.map((e, k) => <Floor estate={e} open={e.id === c.open} fromBottom={c.estates.length - 1 - k} eager={i === 0 && e.id === c.open} />)}
+          </ul>
+        </div>
+      ))}
+      <p class="visually-hidden" aria-live="polite" data-live></p>
+    </div>
+  </Section>
+
+  <Section id="aktsii" class="deal">
+    <div class="wrap">
+      <h2>Квартира {nb("28,9 м²")} у <span class="nowrap">Gravity Park —</span> {nb("2 450 285 грн")}</h2>
+      <div class="deal__main" data-rec="R-005">
+        <div class="deal__plan">
+          <Picture src={plan} alt="Планування однокімнатної квартири 1К-5: вітальня з кухнею та спальним місцем, передпокій, санвузол" formats={["avif", "webp"]} widths={[360, 560, 760, 1120, 1520]} sizes="(min-width: 1024px) 56vw, 100vw" />
+        </div>
+        <div class="deal__facts">
+          <p class="deal__was"><span class="visually-hidden">Попередня ціна </span><s>{nb("2 753 129,6 грн")}</s></p>
+          <p class="deal__now">{nb("2 450 285,34")} <span>грн</span></p>
+          <dl>
+            <div><dt>Планування</dt><dd>1К-5</dd></div>
+            <div><dt>Площа</dt><dd>{nb("28,90 м²")}</dd></div>
+            <div><dt>За метр</dt><dd>{nb("84 784,96 грн/м²")}</dd></div>
+          </dl>
+          <a class="btn" href={`tel:${phones.gravity.tel}`}>Запитати про 1К-5</a>
+          <p class="small">{phones.gravity.dept}: <a href={`tel:${phones.gravity.tel}`}>{nb(phones.gravity.text)}</a></p>
+          <p class="small" data-rec="R-003">Ціну перевірено {CHECKED}</p>
+          <FutureLink note={soon} class="btn-line">Усі планування</FutureLink>
+        </div>
+      </div>
+      <ul class="offers">
+        <li><p><strong>−15%</strong> на 2-кімнатні в Dnipro Island</p><a href={`tel:${phones.dnipro.tel}`}><span class="visually-hidden">Подзвонити в Dnipro Island: </span>{nb(phones.dnipro.text)}</a></li>
+        <li><p><strong>до −10%</strong> на квартири в «Бетховені», Львів</p><a href={`tel:${phones.beethoven.tel}`}><span class="visually-hidden">Подзвонити в «Бетховен»: </span>{nb(phones.beethoven.text)}</a></li>
+      </ul>
+      <p class="small">Акції перевірено {CHECKED}</p>
+    </div>
+  </Section>
+
+  <Section id="budynky" class="houses" rec="R-006">
+    <div class="wrap">
+      <h2>Будинки: <span class="nowrap">OMRIYANE CITY</span> і <span class="nowrap">EDEM Таун</span></h2>
+      <div class="houses__grid">
+        <article class="house house--edem">
+          <figure>
+            <Picture src={edem} alt="EDEM Таун: ряд будинків із двосхилими дахами та місцями для авто" formats={["avif", "webp"]} widths={[360, 640, 960, 1280]} sizes="(min-width: 1024px) 56vw, 100vw" />
+            <figcaption>візуалізація</figcaption>
+          </figure>
+          <h3>EDEM Таун</h3>
+          <p>Тернопіль, вул. Тролейбусна, 14<br />Черги 1 і 2 будуються</p>
+          <p class="house__price">від {nb("32 148,56 грн/м²")}</p>
+          <a class="btn" href={`tel:${phones.ternopil.tel}`}>Подзвонити щодо EDEM Таун</a>
+          <p class="small">{phones.ternopil.dept}: <a href={`tel:${phones.ternopil.tel}`}>{nb(phones.ternopil.text)}</a></p>
+        </article>
+        <article class="house house--omriyane">
+          <figure>
+            <Picture src={omriyane} alt="OMRIYANE CITY: одноповерховий будинок із терасою та басейном увечері" formats={["avif", "webp"]} widths={[360, 480, 639]} sizes="(min-width: 1024px) 38vw, 100vw" />
+            <figcaption>візуалізація</figcaption>
+          </figure>
+          <h3>OMRIYANE CITY</h3>
+          <p>Київська обл., с. Білогородка<br />Черга 1 будується</p>
+          <p class="house__price">від {nb("68 592,37 грн/м²")}</p>
+          <a class="btn" href={`tel:${phones.central.tel}`}>Подзвонити щодо OMRIYANE</a>
+          <p class="small">{phones.central.dept}: <a href={`tel:${phones.central.tel}`}>{nb(phones.central.text)}</a></p>
+        </article>
+      </div>
+      <p class="houses__third">Ще будинки в Тернополі: <a href="#vybir" data-goto="ternopil/beverly-deluxe">Беверлі Хіллз DELUXE, від {nb("32 148,56 грн/м²")}</a></p>
+      <p class="small">Ціни перевірено {CHECKED}</p>
+    </div>
+  </Section>
+
+  <Section id="stan" class="state" rec="R-004">
+    <figure class="state__photo">
+      <Picture src={yard} alt="Дитячий майданчик із гірками та мотузковими вежами у дворі Gravity Park" formats={["avif", "webp"]} widths={[480, 800, 1200, 1600, 2000]} sizes="100vw" />
+      <figcaption>Двір Gravity Park, фото</figcaption>
+    </figure>
+    <div class="wrap">
+      <div class="state__top">
+        <h2>Які будинки вже введено, а які ще будуються</h2>
+        <p class="state__key"><span class="unit unit--done" aria-hidden="true"></span>введено <span class="unit" aria-hidden="true"></span>будується</p>
+      </div>
+      <ul class="state__rows" data-settle>
+        {states.map((s) => (
+          <li class="state__row">
+            <div class="state__name"><h3>{s.name}</h3><p>{s.place}</p><a class="state__call" href={`tel:${s.phone.tel}`} aria-label={`Подзвонити щодо ${s.name}, ${s.phone.text}`}>{nb(s.phone.text)}</a></div>
+            <div class="state__group"><p>Введено: {s.unit.startsWith("Черга та") ? "черга" : s.unit.toLowerCase()}</p><ul>{s.done.map((n, i) => <li class="unit unit--done" style={`--i:${i}`}>{n}{i < s.done.length - 1 && <span class="visually-hidden">, </span>}</li>)}</ul></div>
+            <div class="state__group"><p>Будується: {s.unit.startsWith("Черга та") ? "будинки" : s.unit.toLowerCase()}</p><ul>{s.building.map((n, i) => <li class="unit">{n}{i < s.building.length - 1 && <span class="visually-hidden">, </span>}</li>)}</ul></div>
+          </li>
+        ))}
+      </ul>
+      <p class="state__rest">Також будуються Krauss Gallery, Dnipro Island, OMRIYANE CITY, EDEM Таун, Набережна Вежа, Домініканський і Central Park. Стан перевірено {CHECKED}.</p>
+    </div>
+  </Section>
+
+  <Section id="oplata" class="pay">
+    <div class="wrap">
+      <h2>Сплатити одразу або частинами до кінця будівництва</h2>
+      <div class="pay__grid">
+        <div class="pay__ways">
+          <h3>Повна оплата</h3>
+          <p>100% вартості протягом 4 банківських днів після укладення договору.</p>
+          <h3>Розстрочка</h3>
+          <p>Перший внесок, далі рівні щомісячні платежі до завершення будівництва.</p>
+        </div>
+        <div class="pay__ask">
+          <h3>Що запитати в менеджера</h3>
+          <ol>
+            <li>Який перший внесок у вибраному ЖК?</li>
+            <li>На який строк можна розділити платежі?</li>
+            <li>Чи діє «Оселя» для цієї квартири або будинку?</li>
+          </ol>
+          <a class="btn" href={`tel:${phones.central.tel}`}>Подзвонити й запитати</a>
+          <p class="small">{phones.central.dept}: <a href={`tel:${phones.central.tel}`}>{nb(phones.central.text)}</a></p>
+          <FutureLink note="Онлайн-заявка з'явиться в повній версії сайту" class="btn-line">Записатися на перегляд</FutureLink>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="kompaniia" class="company">
+    <div class="wrap">
+      <h2>Будуємо з 2006 року, понад 55 проєктів</h2>
+      <p class="company__lead">Серед уже введених в експлуатацію:</p>
+      <ul class="company__names">{completed.map((n) => <li>{nb(n)}</li>)}</ul>
+      <FutureLink note={soon} class="btn-line">Усі 33 проєкти</FutureLink>
+    </div>
+  </Section>
+
+  <Footer slot="footer" />
+  <a slot="footer" class="callbar" data-callbar data-rec="R-007" href={`tel:${phones.gravity.tel}`}>
+    <span><b data-bar-name>Gravity Park</b><span data-bar-price>від {nb("72 760,17")} грн/м²</span></span><strong>Подзвонити</strong>
+  </a>
+  <script src="../scripts/facade.ts"></script>
+</Base>

@@ -1,0 +1,33 @@
+---
+// One floor of the facade = one residential complex.
+import { Picture } from "astro:assets";
+import { nb, type Estate } from "../data/objects";
+interface Props { estate: Estate; open: boolean; fromBottom: number; eager?: boolean }
+const { estate: e, open, fromBottom, eager = false } = Astro.props;
+---
+<li class:list={["floor", { "is-open": open, "floor--planned": e.planned }]} id={`zhk-${e.id}`} data-floor={e.id} data-name={e.name} data-call={e.call} data-tel={e.phone.tel} data-price={e.price ? `від ${nb(e.price)} грн/м²` : e.planned ? "У проєкті" : "Ціну уточнюйте"} style={`--k:${fromBottom}`}>
+  <h3 class="floor__head">
+    <button type="button" class="floor__button" aria-controls={`panel-${e.id}`}>
+      <span class="floor__name">{e.name}</span>
+      <span class="floor__price">{e.price ? <Fragment>від {nb(e.price)}{"\u00a0"}грн/м²</Fragment> : e.planned ? "У проєкті" : "Ціну уточнюйте"}</span>
+    </button>
+  </h3>
+  <div class="floor__panel" id={`panel-${e.id}`}>
+    <div class="floor__info">
+      <p class="floor__big">{e.price ? <Fragment><span class="floor__from">від</span> {nb(e.price)} <span class="floor__unit">грн/м²</span></Fragment> : <span class="floor__ask">{e.planned ? "Ціни ще немає" : "Ціну уточнюйте"}</span>}</p>
+      <p class="floor__meta">{e.address}<br />{e.state}{e.note && <Fragment><br /><strong>{e.note}</strong></Fragment>}</p>
+      <div class="floor__call" data-rec="R-002">
+        <a class="btn" href={`tel:${e.phone.tel}`}>{e.call}</a>
+        <p class="floor__dept">{e.phone.dept}: <a href={`tel:${e.phone.tel}`}>{nb(e.phone.text)}</a></p>
+      </div>
+    </div>
+    {e.image ? (
+      <figure class="floor__photo">
+        <Picture src={e.image.src} alt={e.image.alt} formats={["avif", "webp"]} widths={[360, 480, Math.min(640, e.image.src.width), ...(e.image.src.width > 1100 ? [1120] : [])]} sizes="(min-width: 1024px) 520px, (min-width: 640px) 630px, 100vw" loading={eager ? "eager" : "lazy"} fetchpriority={eager ? "high" : "auto"} />
+        <figcaption>{e.image.caption}</figcaption>
+      </figure>
+    ) : (
+      <p class="floor__plate" aria-hidden="true">{e.address}</p>
+    )}
+  </div>
+</li>

@@ -1,0 +1,22 @@
+---
+import { Image } from "astro:assets";
+import logo from "../assets/client/logo.svg";
+import { nav, phones } from "../data/objects";
+---
+<header class="header" data-rec="R-007">
+  <a class="header__logo" href="#top" aria-label="Креатор-Буд, на початок сторінки"><Image src={logo} alt="" width={56} height={56} loading="eager" /></a>
+  <nav class="header__nav" aria-label="Головне меню">
+    {nav.map(([t, h]) => <a href={h}>{t}</a>)}
+  </nav>
+  <a class="header__phone" href={`tel:${phones.central.tel}`}><span>{phones.central.dept}</span><strong>{phones.central.text}</strong></a>
+  <a class="header__call" href={`tel:${phones.central.tel}`} aria-label={`Подзвонити: ${phones.central.dept}, ${phones.central.text}`}>
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02z"/></svg>
+  </a>
+  <details class="menu">
+    <summary>Меню</summary>
+    <nav aria-label="Меню">
+      {nav.map(([t, h]) => <a href={h}>{t}</a>)}
+      <a class="menu__phone" href={`tel:${phones.central.tel}`}>{phones.central.dept}<strong>{phones.central.text}</strong></a>
+    </nav>
+  </details>
+</header>

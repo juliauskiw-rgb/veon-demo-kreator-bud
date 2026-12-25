@@ -1,0 +1,31 @@
+---
+import { offices, socials, nb } from "../data/objects";
+import FutureLink from "./FutureLink.astro";
+const map = (q: string) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
+---
+<footer class="base" id="kontakty" data-rec="R-008">
+  <div class="wrap">
+    <h2>Подзвоніть у відділ продажу свого ЖК</h2>
+    <div class="base__cities">
+      {offices.map((o) => (
+        <section class="office">
+          <h3>{o.city}</h3>
+          <ul class="office__phones">
+            {o.phones.map((p) => <li><span>{p.dept}</span><a href={`tel:${p.tel}`}>{nb(p.text)}</a></li>)}
+          </ul>
+          <ul class="office__more">
+            {o.addresses.map((a) => <li>{a.label && <span>{a.label}</span>}<a href={map(a.query)} target="_blank" rel="noopener">{a.text}<span class="visually-hidden"> (карта, нова вкладка)</span></a></li>)}
+            {o.emails.map((m) => <li><a href={`mailto:${m}`}>{m.split("@")[0]}<wbr />@{m.split("@")[1]}</a></li>)}
+          </ul>
+        </section>
+      ))}
+    </div>
+    <div class="base__end">
+      <p>ТОВ «Креатор-Буд»</p>
+      <ul>{socials.map((s) => <li><a href={s.url} target="_blank" rel="noopener">{s.name}<span class="visually-hidden"> (нова вкладка)</span></a></li>)}</ul>
+      <FutureLink note="Розділ у розробці">Про компанію</FutureLink>
+      <FutureLink note="Розділ у розробці">Фінансова звітність</FutureLink>
+      <FutureLink note="Розділ у розробці">Політика конфіденційності</FutureLink>
+    </div>
+  </div>
+</footer>
